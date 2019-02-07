@@ -1,0 +1,11 @@
+The easiest way to obtain TANGO is via conda:
+
+```
+conda install -c biocoda tango
+```
+
+You can also clone the [GitHub repo](https://github.com/johnne/tango) and make sure to install the following dependencies:
+
+- python (>=3.5)
+- diamond
+- biopython
