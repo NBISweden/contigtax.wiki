@@ -47,3 +47,14 @@ usage: tango format [-h] [-f] [--forceidmap] [-m TAXIDMAP]
                     [--maxidlen MAXIDLEN] [--tmpdir TMPDIR]
                     fastafile reformatted
 ```
+
+# Build the diamond database
+
+```
+tango build uniref100/uniref100.reformat.fasta.gz uniref100/prot.accession2taxid.gz taxonomy/nodes.dmp
+```
+
+## Optional arguments
+```
+usage: tango build [-h] [-d DBFILE] [-p THREADS] fastafile taxonmap taxonnodes
+```
