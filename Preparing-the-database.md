@@ -13,3 +13,7 @@ usage: tango download [-h] [-d DLDIR] [--tmpdir TMPDIR] [-t TAXDIR] [-f]
 ```
 
 `-d DLDIR`: By default, the databases are downloaded into a subdirectory in your current worker. Use the `-d` flag to specify another directory to store the files.
+`--tmpdir TMPDIR`: Set a temporary directory to download files to. When download is finished the files will be moved to `DLDIR`. On a cluster this can be used to specify a temporary destination on a local drive.
+`-t TAXDIR`: Directory to store NCBI taxonomy files and the ete3 sqlite database. This defaults to `taxonomy/` in your current directory.
+`-f`: Force download of files.
+`--skip_check`: After files are downloaded their integrity are checked. To disable this check use the `--skip_check` flag.
