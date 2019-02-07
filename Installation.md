@@ -9,3 +9,12 @@ You can also clone the [GitHub repo](https://github.com/johnne/tango) and make s
 - python (>=3.5)
 - diamond
 - biopython
+- ete3
+- pandas
+- tqdm
+
+Then run:
+
+```
+python setup.py install
+```
