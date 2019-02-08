@@ -1,4 +1,10 @@
 ## Downloading a protein database
+```
+usage: tango download [-h] [-d DLDIR] [--tmpdir TMPDIR] [-t TAXDIR] [-f]
+                      [--skip_check]
+                      {uniref100,uniref90,uniref50,nr,taxonomy,idmap}
+```
+
 TANGO supports the download of the [uniref](https://www.uniprot.org/help/uniref) clustered databases (`uniref50`, `uniref90` and `uniref100`) as well as the NCBI non-redundant `nr` database. To download the uniref100 database run:
 
 ```
@@ -16,13 +22,16 @@ If you want to use the `nr` database you have to download the protein id to taxo
 tango download idmap
 ```
 
-### Optional arguments
-```
-usage: tango download [-h] [-d DLDIR] [--tmpdir TMPDIR] [-t TAXDIR] [-f]
-                      [--skip_check]
-                      {uniref100,uniref90,uniref50,nr,taxonomy,idmap}
-```
+### Positional arguments
+`uniref{n}`: Download fastafile of uniref{n} database where n is 50, 90 or 100.
 
+`nr`: Download fastafile for the nr database.
+
+`taxonomy`: Download taxonomic info files. This includes the NCBI taxdump.tar.gz file as well as creating the ete3 sqlite database.
+
+`idmap`: Download the nr prot.accession2taxid.gz file.
+
+### Optional arguments
 `-d DLDIR`: By default, the databases are downloaded into a subdirectory in your current worker. Use the `-d` flag to specify another directory to store the files.
 
 `--tmpdir TMPDIR`: Set a temporary directory to download files to. When download is finished the files will be moved to `DLDIR`. On a cluster this can be used to specify a temporary destination on a local drive.
