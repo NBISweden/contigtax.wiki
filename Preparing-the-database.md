@@ -48,13 +48,33 @@ usage: tango format [-h] [-f] [--forceidmap] [-m TAXIDMAP]
                     fastafile reformatted
 ```
 
+`-f`: Force overwrite of existing reformatted fast file
+
+`--forceidmap`: Force overwrite of existing idmap file
+
+`-m TAXIDMAP`: Specify filename for protein id to taxonomy id mapping file. Defaults to `prot.accession2taxid.gz` in the same directory as the reformatted fasta file.
+
+`--maxidlen MAXIDLEN`: Maximum allowed length of protein ids. Defaults to 14 which is the limit set by diamond when building a database with taxonomy information.
+
+`--tmpdir TMPDIR`: Set a temporary directory to write files to. On a cluster this can be used to specify a temporary destination on a local drive.
+
 ## Build the diamond database
+```
+usage: tango build [-h] [-d DBFILE] [-p THREADS] fastafile taxonmap taxonnodes
+```
+To build a diamond database from the reformatted fastafile, including taxonomic information for each sequence, run:
 
 ```
 tango build uniref100/uniref100.reformat.fasta.gz uniref100/prot.accession2taxid.gz taxonomy/nodes.dmp
 ```
 
+### Positional arguments
+`fastafile`: Path to reformatted fastafile (from `tango format` step).
+
+`taxonmap`: Path to protein id to taxonomy id map file.
+
+`taxonnodes`: Path to nodes.dmp file (from `tango download taxonomy` step).
 ### Optional arguments
-```
-usage: tango build [-h] [-d DBFILE] [-p THREADS] fastafile taxonmap taxonnodes
-```
+`-d DBFILE`: Name of diamond database. This defaults to `diamond.dmnd` in the same directory as the input fastafile
+
+`-p THREADS`: Number of threads for `diamond makedb`. Defaults to 1.
