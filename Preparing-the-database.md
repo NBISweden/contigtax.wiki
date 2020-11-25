@@ -1,25 +1,25 @@
 ## Downloading a protein database
 ```
-usage: tango download [-h] [-d DLDIR] [--tmpdir TMPDIR] [-t TAXDIR] [-f]
+usage: contigtax download [-h] [-d DLDIR] [--tmpdir TMPDIR] [-t TAXDIR] [-f]
                       [--skip_check]
                       {uniref100,uniref90,uniref50,nr,taxonomy,idmap}
-```
+```t
 
-TANGO supports the download of the [uniref](https://www.uniprot.org/help/uniref) clustered databases (`uniref50`, `uniref90` and `uniref100`) as well as the NCBI non-redundant `nr` database. To download the uniref100 database run:
+contigtax supports the download of the [uniref](https://www.uniprot.org/help/uniref) clustered databases (`uniref50`, `uniref90` and `uniref100`) as well as the NCBI non-redundant `nr` database. To download the uniref100 database run:
 
 ```
-tango download uniref100
+contigtax download uniref100
 ```
 This will download the file `uniref100.fasta.gz` to directory `uniref100/`.
 
 To download the taxonomy files needed do:
 ```
-tango download taxonomy
+contigtax download taxonomy
 ```
 
 If you want to use the `nr` database you have to download the protein id to taxonomy map file separately:
 ```
-tango download idmap
+contigtax download idmap
 ```
 
 ### Positional arguments
@@ -47,12 +47,12 @@ Before creating the diamond database the fasta file has to be reformatted. For U
 
 Continuing with the uniref100 database as an example you can format it using:
 ```
-tango format uniref100/uniref100.fasta.gz uniref100/uniref100.reformat.fasta.gz
+contigtax format uniref100/uniref100.fasta.gz uniref100/uniref100.reformat.fasta.gz
 ```
 
 ### Optional arguments
 ```
-usage: tango format [-h] [-f] [--forceidmap] [-m TAXIDMAP]
+usage: contigtax format [-h] [-f] [--forceidmap] [-m TAXIDMAP]
                     [--maxidlen MAXIDLEN] [--tmpdir TMPDIR]
                     fastafile reformatted
 ```
@@ -69,20 +69,20 @@ usage: tango format [-h] [-f] [--forceidmap] [-m TAXIDMAP]
 
 ## Build the diamond database
 ```
-usage: tango build [-h] [-d DBFILE] [-p THREADS] fastafile taxonmap taxonnodes
+usage: contigtax build [-h] [-d DBFILE] [-p THREADS] fastafile taxonmap taxonnodes
 ```
 To build a diamond database from the reformatted fastafile, including taxonomic information for each sequence, run:
 
 ```
-tango build uniref100/uniref100.reformat.fasta.gz uniref100/prot.accession2taxid.gz taxonomy/nodes.dmp
+contigtax build uniref100/uniref100.reformat.fasta.gz uniref100/prot.accession2taxid.gz taxonomy/nodes.dmp
 ```
 
 ### Positional arguments
-`fastafile`: Path to reformatted fastafile (from `tango format` step).
+`fastafile`: Path to reformatted fastafile (from `contigtax format` step).
 
 `taxonmap`: Path to protein id to taxonomy id map file.
 
-`taxonnodes`: Path to nodes.dmp file (from `tango download taxonomy` step).
+`taxonnodes`: Path to nodes.dmp file (from `contigtax download taxonomy` step).
 ### Optional arguments
 `-d DBFILE`: Name of diamond database. This defaults to `diamond.dmnd` in the same directory as the input fastafile
 
